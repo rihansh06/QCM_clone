@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzers' Club NIT Bhopal</title>
+    
+    <!-- Meta Description -->
+    <meta name="description" content="Join Quizzers Club for exciting quizzes, trivia challenges, and online quiz competitions. Test your knowledge, compete with others, and become a quiz master.">
+    
+    <!-- Meta Keywords -->
+    <meta name="keywords" content="quizzes, online quizzes, trivia, quiz challenges, quiz competitions, quiz club, quizzers, knowledge tests, fun quizzes, trivia games, manit, qcm, bhopal">
+    
+    <link rel="canonical" href="https://quizzersclub.in/">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- React Icons (for SVG icons) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Slick Carousel CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .poppins-regular {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        
+        .poppins-bold {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        .background-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f3a2e 0%, #2b7966 100%);
+            z-index: -1;
+        }
+        
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .card .textBox {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        
+        .card:hover .textBox {
+            top: 0;
+            opacity: 1;
+        }
+        
+        .card:hover .title {
+            opacity: 0;
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Animation keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- Header/Navbar -->
+        <header class="w-screen fixed z-10 flex justify-center">
+            <div class="flex sm:justify-around justify-between items-center rounded-3xl overflow-hidden lg:w-[75vw] w-[90vw] px-8 mt-3">
+                <a class="self-center md:hidden" href="#hero">
+                    <img src="qcm-logo-D4P8_9fw.png" alt="QCM Logo" class="h-12">
+                </a>
+                
+                <nav class="poppins-regular items-center justify-between gap-3 hidden md:flex w-full py-4">
+                    <a class="self-center" href="#hero">
+                        <img src="qcm logo.png" alt="QCM Logo" class="h-16">
+                    </a>
+                    
+                    <div class="tabs-bar flex gap-6 items-center">
+                        <a href="#hero" class="hover:text-yellow-400 transition-all text-base text-white p-2">Home</a>
+                        <a href="#about" class="hover:text-yellow-400 transition-all text-base text-white p-2">About</a>
+                        <a href="#events" class="hover:text-yellow-400 transition-all text-base text-white p-2">Events</a>
+                        <a href="#team" class="hover:text-yellow-400 transition-all text-base text-white p-2">Team</a>
+                        <a href="#sponsors" class="hover:text-yellow-400 transition-all text-base text-white p-2">Sponsors</a>
+                        <a href="#contacts" class="hover:text-yellow-400 transition-all text-base text-white p-2">Contact Us</a>
+                    </div>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="block md:hidden text-xl text-white cursor-pointer">
+                    <svg stroke="currentColor" fill="none" stroke-width="0" viewBox="0 0 15 15" class="text-2xl" height="1em" width="1em">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 3C1.22386 3 1 3.22386 1 3.5C1 3.77614 1.22386 4 1.5 4H13.5C13.7761 4 14 3.77614 14 3.5C14 3.22386 13.7761 3 13.5 3H1.5ZM1 7.5C1 7.22386 1.22386 7 1.5 7H13.5C13.7761 7 14 7.22386 14 7.5C14 7.77614 13.7761 8 13.5 8H1.5C1.22386 8 1 7.77614 1 7.5ZM1 11.5C1 11.2239 1.22386 11 1.5 11H13.5C13.7761 11 14 11.2239 14 11.5C14 11.7761 13.7761 12 13.5 12H1.5C1.22386 12 1 11.7761 1 11.5Z" fill="currentColor"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="poppins-bold min-h-screen flex flex-col-reverse sm:flex-row items-center justify-evenly relative pt-20" id="hero">
+            <div class="background-img"></div>
+            
+            <div class="left w-full h-full flex flex-col justify-center items-start sm:px-16 px-10 text-white gap-2 animate-fade-in">
+                <div class="organization-name flex flex-col">
+                    <h1 class="sm:text-[5vmax] text-[12vmin] font-bold leading-none">
+                        QUIZZERS'
+                    </h1>
+                    <h1 class="sm:text-[5vmax] text-[12vmin] font-bold leading-none">
+                        CLUB
+                    </h1>
+                </div>
+                <h4 class="text-[5vmax] leading-none">NIT BHOPAL</h4>
+                <p class="md:text-[2vmax] text-[3vmax]">
+                    Central India's <span class="text-[#fe9c02]">Largest Quizzing Club</span>
+                </p>
+            </div>
+            
+            <div class="right h-full w-full flex justify-center items-center overflow-hidden">
+                <img src="floating bulb.png" alt="Idea Bulb" class="h-64 md:h-96 object-contain animate-pulse">
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="md:w-11/12 mx-auto flex flex-col gap-8 my-16 px-4" id="about">
+            <div class="p-4 text-justify md:text-base text-sm flex gap-6 items-center justify-between flex-col md:flex-row">
+                <p class="md:w-1/2 leading-relaxed p-8 rounded-xl text-white" style="background: linear-gradient(rgb(15, 58, 46) 0%, rgb(43, 121, 102) 100%);">
+                    Maulana Azad National Institute of Technology, also known as MANIT, is an Institute of National Importance under the Ministry of Education, Government of India. It is named after Independent India's first Minister of Education, scholar and activist Maulana Azad. Situated among the verdant hills of Bhopal, the institute houses a huge campus and is widely recognized for nurturing remarkable engineers, innovative technologists, creative architects, and planners who have made substantial contributions across various fields.
+                </p>
+                <img src="manit logo.jpg" alt="MANIT Bhopal" class="object-cover rounded-xl w-full md:w-[40%] h-64">
+            </div>
+            
+            <div class="p-4 text-justify md:text-base text-sm flex gap-6 items-center justify-between flex-col-reverse md:flex-row">
+                <img src="team photo.jpg" alt="Quizzers Club Team" class="object-cover rounded-xl w-full md:w-[40%] h-64">
+                <p class="md:w-1/2 leading-relaxed p-8 rounded-xl text-white" style="background: linear-gradient(rgb(15, 58, 46) 0%, rgb(43, 121, 102) 100%);">
+                    The Quizzers' Club of Maulana Azad National Institute of Technology (QCM), is the official quizzing club of NIT Bhopal. It is a location where students from all walks of life assemble to exhibit their wit, wisdom, and fervour for learning. This club serves as a beacon of light, encouraging young minds to delve deeper and learn in a world where knowledge is power and curiosity is the fuel that propels progress.
+                </p>
+            </div>
+        </div>
+
+        <!-- Events Section -->
+        <div class="w-screen px-4 sm:px-12 py-16 min-h-screen flex flex-col gap-8 items-center" id="events">
+            <h2 class="text-5xl poppins-bold text-white">Events</h2>
+            
+            <div class="events-container w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Event Card 1 -->
+                <div class="card h-[440px] w-full rounded-lg flex items-start justify-center bg-white overflow-hidden">
+                    <div class="img w-full h-full relative">
+                        <div class="h-[400px] w-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-4xl font-bold">
+                            Flashback Fiesta
+                        </div>
+                        <h4 class="title h-[40px] text-lg md:text-2xl text-center font-bold flex items-center justify-center">
+                            Flashback Fiesta
+                        </h4>
+                    </div>
+                    <div class="textBox h-full w-full bg-black/80 flex flex-col items-center justify-center text-cyan-50 gap-3 p-4">
+                        <h3 class="font-bold text-3xl text-center">Flashback Fiesta</h3>
+                        <span class="text-[#fee102] text-center">A Nostalgic Success at NIT-Bhopal</span>
+                        <button class="transition-all text-[#fed002] hover:text-[#e1fe02] p-2 rounded bg-[#14213D] text-lg">
+                            Read More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Event Card 2 -->
+                <div class="card h-[440px] w-full rounded-lg flex items-start justify-center bg-white overflow-hidden">
+                    <div class="img w-full h-full relative">
+                        <div class="h-[400px] w-full bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-white text-4xl font-bold">
+                            Vihaan
+                        </div>
+                        <h4 class="title h-[40px] text-lg md:text-2xl text-center font-bold flex items-center justify-center">
+                            Vihaan
+                        </h4>
+                    </div>
+                    <div class="textBox h-full w-full bg-black/80 flex flex-col items-center justify-center text-cyan-50 gap-3 p-4">
+                        <h3 class="font-bold text-3xl text-center">Vihaan</h3>
+                        <span class="text-[#fee102] text-center">The Ultimate Inter-Section Quiz War</span>
+                        <button class="transition-all text-[#fed002] hover:text-[#e1fe02] p-2 rounded bg-[#14213D] text-lg">
+                            Read More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Event Card 3 -->
+                <div class="card h-[440px] w-full rounded-lg flex items-start justify-center bg-white overflow-hidden">
+                    <div class="img w-full h-full relative">
+                        <div class="h-[400px] w-full bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center text-white text-4xl font-bold">
+                            Manthan
+                        </div>
+                        <h4 class="title h-[40px] text-lg md:text-2xl text-center font-bold flex items-center justify-center">
+                            Manthan
+                        </h4>
+                    </div>
+                    <div class="textBox h-full w-full bg-black/80 flex flex-col items-center justify-center text-cyan-50 gap-3 p-4">
+                        <h3 class="font-bold text-3xl text-center">Manthan</h3>
+                        <span class="text-[#fee102] text-center">Flagship event bringing together passionate quizzers from across India</span>
+                        <button class="transition-all text-[#fed002] hover:text-[#e1fe02] p-2 rounded bg-[#14213D] text-lg">
+                            Read More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sponsors Section -->
+        <div class="w-screen px-4 sm:px-12 py-16 min-h-screen flex flex-col gap-8" id="sponsors">
+            <h2 class="text-5xl poppins-bold text-center mx-auto mb-8">Our Sponsors</h2>
+            
+            <div class="flex flex-col gap-8">
+                <div>
+                    <p class="text-3xl p-2 text-center font-semibold bg-[#2B7966] text-white rounded">Title Sponsors</p>
+                    <div class="flex justify-center items-center flex-wrap gap-8 mt-8">
+                        <a href="https://www.thehindu.com/" target="_blank" class="h-32 w-64 border-2 border-gray-300 rounded flex items-center justify-center bg-white shadow-lg hover:scale-110 transition-all p-4">
+                            <img src="hindu.png" alt="The Hindu" class="max-h-full max-w-full object-contain">
+                        </a>
+                        <a href="https://www.tatapower.com/" target="_blank" class="h-32 w-64 border-2 border-gray-300 rounded flex items-center justify-center bg-white shadow-lg hover:scale-110 transition-all p-4">
+                            <img src="tata.jpeg" alt="Tata Power" class="max-h-full max-w-full object-contain">
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <p class="text-3xl p-2 text-center font-semibold bg-[#2B7966] text-white rounded">Co-Title Sponsors</p>
+                    <div class="flex justify-center items-center flex-wrap gap-8 mt-8">
+                        <a href="https://mpstdc.com/" target="_blank" class="h-32 w-56 border-2 border-gray-300 rounded flex items-center justify-center bg-white shadow-lg hover:scale-110 transition-all p-4">
+                            <img src="mpt.jpg" alt="MPSTDC" class="max-h-full max-w-full object-contain">
+                        </a>
+                        <a href="https://www.bharatpetroleum.in/" target="_blank" class="h-32 w-56 border-2 border-gray-300 rounded flex items-center justify-center bg-white shadow-lg hover:scale-110 transition-all p-4">
+                            <img src="bharat petroleum.jpg" alt="BPCL" class="max-h-full max-w-full object-contain">
+                        </a>
+                        <a href="https://ntpc.co.in/" target="_blank" class="h-32 w-56 border-2 border-gray-300 rounded flex items-center justify-center bg-white shadow-lg hover:scale-110 transition-all p-4">
+                            <img src="ntpc.png" alt="NTPC" class="max-h-full max-w-full object-contain">
+                        </a>
+                        <a href="https://www.onlinesbi.sbi/" target="_blank" class="h-32 w-56 border-2 border-gray-300 rounded flex items-center justify-center bg-white shadow-lg hover:scale-110 transition-all p-4">
+                            <img src="sbi.jpg" alt="SBI" class="max-h-full max-w-full object-contain">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact/Footer Section -->
+        <footer class="relative min-h-[40vh] w-full flex flex-col justify-between text-sm text-white poppins-regular" id="contacts">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-900 to-green-700"></div>
+            <div class="absolute inset-0 bg-black/60"></div>
+            
+            <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col gap-6 px-6 py-8">
+                <div class="flex flex-col sm:flex-row w-full gap-8">
+                    <div class="flex flex-col gap-4 w-full">
+                        <h3 class="font-bold text-2xl text-yellow-400">Contact Us</h3>
+                        
+                        <div class="text-sm flex flex-col gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-base font-semibold">Ayushi Sinha</span>
+                            </div>
+                            <span class="text-gray-300">President</span>
+                            <span class="text-yellow-400">9667228687</span>
+                        </div>
+                        
+                        <div class="text-sm flex flex-col gap-2 mt-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-base font-semibold">Atharv Nerkar</span>
+                            </div>
+                            <span class="text-gray-300">Vice President</span>
+                            <span class="text-yellow-400">8956404950</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-2 text-sm mt-4">
+                            <a href="mailto:quizzersclubmanit@gmail.com" class="hover:underline text-yellow-400">
+                                quizzersclubmanit@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col gap-4 w-full sm:border-l sm:pl-8 border-gray-700">
+                        <h3 class="font-bold text-2xl text-yellow-400">Locate Us</h3>
+                        <div class="flex gap-3 text-sm">
+                            <div>
+                                <p>Maulana Azad National Institution of Technology</p>
+                                <p>MANIT square, Near Mata Mandir</p>
+                                <p>Bhopal, PIN: 462003</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between w-full bg-white/10 px-4 py-3 rounded-xl border border-gray-700">
+                    <span class="text-sm">2026 — Quizzers' Club NIT Bhopal</span>
+                    <div class="flex items-center gap-4">
+                        <a href="https://www.instagram.com/quizzersclub/" target="_blank" class="text-xl hover:text-yellow-400 transition">
+                            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="1em" width="1em">
+                                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@quizzersclub/" target="_blank" class="text-xl hover:text-yellow-400 transition">
+                            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" height="1em" width="1em">
+                                <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/quizzersclub/" target="_blank" class="text-xl hover:text-yellow-400 transition">
+                            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="1em" width="1em">
+                                <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                nav.classList.toggle('hidden');
+                nav.classList.toggle('flex');
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card, #about > div, #sponsors > div').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
